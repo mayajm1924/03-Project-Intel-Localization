@@ -1,279 +1,272 @@
 /* ==========================================================================
    1. GLOBAL & BODY STYLES
-   ========================================================================== */
-body {
-  font-family: 'Inter', sans-serif; 
-  background-color: #f4f6f8;
-  color: #231f20;
-  margin: 0;
-  padding: 0;
-}
+      ========================================================================== */
+      body {
+        font-family: 'Inter', sans-serif; 
+          background-color: #f4f6f8;
+            color: #231f20;
+              margin: 0;
+                padding: 0;
+                }
 
-/* ==========================================================================
-   2. UPGRADED INTEL HERO BANNER SECTION
-   ========================================================================== */
-header {
-  padding: 4.5rem 2.5rem;
-  
-  /* 1. We load the Intel blues as a transparent tint, layered directly OVER a live high-tech stock photo */
-  background: linear-gradient(125deg, rgba(0, 40, 85, 0.905) 0%, rgba(0, 104, 181, 0.8) 70%),
-              url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80');
-  
-  /* 2. Forces the stock photo to fill the banner beautifully without stretching out of shape */
-  background-size: cover;
-  background-position: center;
-  
-  /* 3. This blends the image and the blue colors together perfectly */
-  background-blend-mode: multiply;
-  
-  color: #1387df;
-  position: relative;
-  overflow: hidden;
-  border-bottom: 4px solid #00c7fd; /* Bright vivid blue accent line */
-}
+                /* ==========================================================================
+                   2. UPGRADED INTEL HERO BANNER SECTION
+                      ========================================================================== */
+                      header {
+                        padding: 4.5rem 2.5rem;
+                          
+                            /* 1. We load the Intel blues as a transparent tint, layered directly OVER a live high-tech stock photo */
+                              background: linear-gradient(125deg, rgba(0, 40, 85, 0.905) 0%, rgba(0, 104, 181, 0.8) 70%),
+                                            url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80');
+                                              
+                                                /* 2. Forces the stock photo to fill the banner beautifully without stretching out of shape */
+                                                  background-size: cover;
+                                                    background-position: center;
+                                                      
+                                                        /* 3. This blends the image and the blue colors together perfectly */
+                                                          background-blend-mode: multiply;
+                                                            
+                                                              color: #1387df;
+                                                                position: relative;
+                                                                  overflow: hidden;
+                                                                    border-bottom: 4px solid #00c7fd; /* Bright vivid blue accent line */
+                                                                    }
 
-/* Micro-dot grid overlay turned down slightly so it doesn't fight the background photo */
-header::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
-  opacity: 0.02; 
-  background-image: radial-gradient(#ffffff 1px, transparent 1px);
-  background-size: 20px 20px;
-}
+                                                                    /* Micro-dot grid overlay turned down slightly so it doesn't fight the background photo */
+                                                                    header::before {
+                                                                      content: '';
+                                                                        position: absolute;
+                                                                          top: 0; left: 0; right: 0; bottom: 0;
+                                                                            opacity: 0.02; 
+                                                                              background-image: radial-gradient(#ffffff 1px, transparent 1px);
+                                                                                background-size: 20px 20px;
+                                                                                }
 
-header div {
-  position: relative;
-  z-index: 1;
-}
+                                                                                header div {
+                                                                                  position: relative;
+                                                                                    z-index: 1;
+                                                                                    }
 
-/* Limits logo size and shifts the dark SVG logo vector to absolute white */
-header img {
-  width: 110px; 
-  height: auto;
-  display: block;
-  margin-bottom: 2rem;
-  filter: brightness(0) invert(1); 
-}
+                                                                                    /* Limits logo size and shifts the dark SVG logo vector to absolute white */
+                                                                                    header img {
+                                                                                      width: 110px; 
+                                                                                        height: auto;
+                                                                                          display: block;
+                                                                                            margin-bottom: 2rem;
+                                                                                              filter: brightness(0) invert(1); 
+                                                                                              }
 
-#rtl-toggle,
-#read-aloud,
-#lang-toggle {
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(35, 31, 32, 0.12);
-  border-radius: 999px;
-  padding: 0.8rem 1rem;
-  color: #0068b5;
-  font-weight: 600;
-  font-family: 'Inter', sans-serif;
-  cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-}
+                                                                                              #rtl-toggle,
+                                                                                              #read-aloud,
+                                                                                              #lang-toggle {
+                                                                                                background: rgba(255, 255, 255, 0.92);
+                                                                                                  border: 1px solid rgba(35, 31, 32, 0.12);
+                                                                                                    border-radius: 999px;
+                                                                                                      padding: 0.8rem 1rem;
+                                                                                                        color: #0068b5;
+                                                                                                          font-weight: 600;
+                                                                                                            font-family: 'Inter', sans-serif;
+                                                                                                              cursor: pointer;
+                                                                                                                transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+                                                                                                                }
 
-.header-controls {
-  position: absolute;
-  display: flex;
-  gap: 0.75rem;
-  top: 1.5rem;
-  right: 1.5rem;
-}
+                                                                                                                .header-controls {
+                                                                                                                  position: absolute;
+                                                                                                                    display: flex;
+                                                                                                                      gap: 0.75rem;
+                                                                                                                        top: 1.5rem;
+                                                                                                                          right: 1.5rem;
+                                                                                                                          }
 
-#rtl-toggle:hover,
-#rtl-toggle:focus-visible,
-#read-aloud:hover,
-#read-aloud:focus-visible,
-#lang-toggle:hover,
-#lang-toggle:focus-visible {
-  transform: translateY(-1px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
-  outline: none;
-}
+                                                                                                                          #rtl-toggle:hover,
+                                                                                                                          #rtl-toggle:focus-visible,
+                                                                                                                          #read-aloud:hover,
+                                                                                                                          #read-aloud:focus-visible,
+                                                                                                                          #lang-toggle:hover,
+                                                                                                                          #lang-toggle:focus-visible {
+                                                                                                                            transform: translateY(-1px);
+                                                                                                                              box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+                                                                                                                                outline: none;
+                                                                                                                                }
 
-#rtl-toggle:focus-visible,
-#read-aloud:focus-visible,
-#lang-toggle:focus-visible {
-  border-color: #1387df;
-}
+                                                                                                                                #rtl-toggle:focus-visible,
+                                                                                                                                #read-aloud:focus-visible,
+                                                                                                                                #lang-toggle:focus-visible {
+                                                                                                                                  border-color: #1387df;
+                                                                                                                                  }
 
-body[dir="rtl"] .header-controls {
-  left: 1.5rem;
-  right: auto;
-}
+                                                                                                                                  body[dir="rtl"] .header-controls {
+                                                                                                                                    left: 1.5rem;
+                                                                                                                                      right: auto;
+                                                                                                                                      }
 
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
+                                                                                                                                      .sr-only {
+                                                                                                                                        position: absolute;
+                                                                                                                                          width: 1px;
+                                                                                                                                            height: 1px;
+                                                                                                                                              padding: 0;
+                                                                                                                                                margin: -1px;
+                                                                                                                                                  overflow: hidden;
+                                                                                                                                                    clip: rect(0, 0, 0, 0);
+                                                                                                                                                      white-space: nowrap;
+                                                                                                                                                        border: 0;
+                                                                                                                                                        }
 
-/* Main Heading */
-header h1 {
-  color: #ffffff; 
-  margin: 0 0 1rem 0;
-  font-size: clamp(2.5rem, 5vw, 3.8rem);
-  font-weight: 800; 
-  letter-spacing: -0.03em; 
-}
+                                                                                                                                                        /* Main Heading */
+                                                                                                                                                        header h1 {
+                                                                                                                                                          color: #ffffff; 
+                                                                                                                                                            margin: 0 0 1rem 0;
+                                                                                                                                                              font-size: clamp(2.5rem, 5vw, 3.8rem);
+                                                                                                                                                                font-weight: 800; 
+                                                                                                                                                                  letter-spacing: -0.03em; 
+                                                                                                                                                                  }
 
-/* Subheading */
-header p {
-  font-size: 1.15rem;
-  font-weight: 300; 
-  max-width: 42rem;
-  line-height: 1.6;
-  color: #e1e4e6; 
-}
+                                                                                                                                                                  /* Subheading */
+                                                                                                                                                                  header p {
+                                                                                                                                                                    font-size: 1.15rem;
+                                                                                                                                                                      font-weight: 300; 
+                                                                                                                                                                        max-width: 42rem;
+                                                                                                                                                                          line-height: 1.6;
+                                                                                                                                                                            color: #e1e4e6; 
+                                                                                                                                                                            }
 
-/* ==========================================================================
-   3. TIMELINE CARDS SECTION (Horizontal Layout)
-   ========================================================================== */
-.timeline-container {
-  display: flex;
-  gap: 2rem;
-  padding: 3rem 2rem;
-  overflow-x: auto; 
-  scroll-behavior: smooth;
-  /* NEW: Activates horizontal scroll snapping */
-  scroll-snap-type: x mandatory;
-}
+                                                                                                                                                                            /* ==========================================================================
+                                                                                                                                                                               3. TIMELINE CARDS SECTION (Horizontal Layout)
+                                                                                                                                                                                  ========================================================================== */
+                                                                                                                                                                                  .timeline-container {
+                                                  padding: 3rem 2rem;
+                                                  margin: 0 auto;
+                                                }
 
-/* Individual timeline cards grid */
-.timeline-card {
-  flex: 0 0 320px; 
-  background: #ffffff;
-  border-top: 4px solid #0068b5; 
-  border-radius: 8px;
-  padding: 2rem 1.5rem;
-  box-shadow: 0 4px 12px rgba(14, 120, 219, 0.741);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  /* NEW: Activates horizontal scroll snapping */
-scroll-snap-align: start;
-}
+                                                /* Individual timeline cards grid */
+                                                .timeline-card {
+                                                  width: 100%; 
+                                                  background: #ffffff;
+                                                  border-top: 4px solid #0068b5; 
+                                                  border-radius: 8px;
+                                                  padding: 2rem 1.5rem;
+                                                  box-shadow: 0 4px 12px rgba(14, 120, 219, 0.741);
+                                                  transition: transform 0.3s ease, box-shadow 0.3s ease;
+                                                }
+                                                                                                                                                                                                                /* Seamless floating hover effect */
+                                                                                                                                                                                                                .timeline-card:hover {
+                                                                                                                                                                                                                  transform: translateY(-8px);
+                                                                                                                                                                                                                    box-shadow: 0 12px 24px rgba(0, 103, 181, 0.803);
+                                                                                                                                                                                                                    }
 
-/* Seamless floating hover effect */
-.timeline-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 12px 24px rgba(0, 103, 181, 0.803);
-}
+                                                                                                                                                                                                                    .timeline-card h2 {
+                                                                                                                                                                                                                      color: #0068b5;
+                                                                                                                                                                                                                        margin: 0 0 0.5rem 0;
+                                                                                                                                                                                                                          font-size: 1.8rem;
+                                                                                                                                                                                                                            font-weight: 800;
+                                                                                                                                                                                                                            }
 
-.timeline-card h2 {
-  color: #0068b5;
-  margin: 0 0 0.5rem 0;
-  font-size: 1.8rem;
-  font-weight: 800;
-}
+                                                                                                                                                                                                                            .timeline-card h3 {
+                                                                                                                                                                                                                              color: #231f20;
+                                                                                                                                                                                                                                margin: 0 0 1rem 0;
+                                                                                                                                                                                                                                  font-size: 1.2rem;
+                                                                                                                                                                                                                                    font-weight: 600;
+                                                                                                                                                                                                                                    }
 
-.timeline-card h3 {
-  color: #231f20;
-  margin: 0 0 1rem 0;
-  font-size: 1.2rem;
-  font-weight: 600;
-}
+                                                                                                                                                                                                                                    .timeline-card p {
+                                                                                                                                                                                                                                      font-size: 0.95rem;
+                                                                                                                                                                                                                                        line-height: 1.5;
+                                                                                                                                                                                                                                          color: #53565a;
+                                                                                                                                                                                                                                            margin: 0;
+                                                                                                                                                                                                                                            }
 
-.timeline-card p {
-  font-size: 0.95rem;
-  line-height: 1.5;
-  color: #53565a;
-  margin: 0;
-}
+                                                                                                                                                                                                                                            /* Right-to-left support for global users */
+                                                                                                                                                                                                                                            body[dir="rtl"] header {
+                                                                                                                                                                                                                                              direction: rtl;
+                                                                                                                                                                                                                                              }
 
-/* Right-to-left support for global users */
-body[dir="rtl"] header {
-  direction: rtl;
-}
+                                                                                                                                                                                                                                              body[dir="rtl"] header div {
+                                                                                                                                                                                                                                                text-align: right;
+                                                                                                                                                                                                                                                }
 
-body[dir="rtl"] header div {
-  text-align: right;
-}
+                                                                                                                                                                                                                                                body[dir="rtl"] .timeline-container {
+                                                                                                                                                                                                                                                  direction: rtl;
+                                                                                                                                                                                                                                                  }
 
-body[dir="rtl"] .timeline-container {
-  direction: rtl;
-}
+                                                                                                                                                                                                                                                  body[dir="rtl"] .timeline-card {
+                                                                                                                                                                                                                                                    direction: ltr;
+                                                                                                                                                                                                                                                    }
 
-body[dir="rtl"] .timeline-card {
-  direction: ltr;
-}
+                                                                                                                                                                                                                                                    body[dir="rtl"] #rtl-toggle {
+                                                                                                                                                                                                                                                      left: 1.5rem;
+                                                                                                                                                                                                                                                        right: auto;
+                                                                                                                                                                                                                                                        }
 
-body[dir="rtl"] #rtl-toggle {
-  left: 1.5rem;
-  right: auto;
-}
+                                                                                                                                                                                                                                                        body[dir="rtl"] #read-aloud {
+                                                                                                                                                                                                                                                          right: 1.5rem;
+                                                                                                                                                                                                                                                            left: auto;
+                                                                                                                                                                                                                                                            }
 
-body[dir="rtl"] #read-aloud {
-  right: 1.5rem;
-  left: auto;
-}
+                                                                                                                                                                                                                                                            .newsletter-section {
+                                                                                                                                                                                                                                                              padding: 2rem 2rem 3rem;
+                                                                                                                                                                                                                                                                display: flex;
+                                                                                                                                                                                                                                                                  justify-content: center;
+                                                                                                                                                                                                                                                                  }
 
-.newsletter-section {
-  padding: 2rem 2rem 3rem;
-  display: flex;
-  justify-content: center;
-}
+                                                                                                                                                                                                                                                                  .newsletter-card {
+                                                                                                                                                                                                                                                                    width: 100%;
+                                                                                                                                                                                                                                                                      max-width: 640px;
+                                                                                                                                                                                                                                                                        background: #ffffff;
+                                                                                                                                                                                                                                                                          border: 1px solid #d2dae2;
+                                                                                                                                                                                                                                                                            border-radius: 14px;
+                                                                                                                                                                                                                                                                              padding: 2rem;
+                                                                                                                                                                                                                                                                                box-shadow: 0 12px 24px rgba(0, 0, 0, 0.05);
+                                                                                                                                                                                                                                                                                }
 
-.newsletter-card {
-  width: 100%;
-  max-width: 640px;
-  background: #ffffff;
-  border: 1px solid #d2dae2;
-  border-radius: 14px;
-  padding: 2rem;
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.05);
-}
+                                                                                                                                                                                                                                                                                .newsletter-card h2 {
+                                                                                                                                                                                                                                                                                  margin: 0 0 0.75rem 0;
+                                                                                                                                                                                                                                                                                    font-size: 1.9rem;
+                                                                                                                                                                                                                                                                                      color: #0068b5;
+                                                                                                                                                                                                                                                                                      }
 
-.newsletter-card h2 {
-  margin: 0 0 0.75rem 0;
-  font-size: 1.9rem;
-  color: #0068b5;
-}
+                                                                                                                                                                                                                                                                                      .newsletter-card p {
+                                                                                                                                                                                                                                                                                        margin: 0 0 1.5rem 0;
+                                                                                                                                                                                                                                                                                          color: #53565a;
+                                                                                                                                                                                                                                                                                            line-height: 1.6;
+                                                                                                                                                                                                                                                                                            }
 
-.newsletter-card p {
-  margin: 0 0 1.5rem 0;
-  color: #53565a;
-  line-height: 1.6;
-}
+                                                                                                                                                                                                                                                                                            .newsletter-form {
+                                                                                                                                                                                                                                                                                              display: flex;
+                                                                                                                                                                                                                                                                                                flex-wrap: wrap;
+                                                                                                                                                                                                                                                                                                  gap: 1rem;
+                                                                                                                                                                                                                                                                                                  }
 
-.newsletter-form {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
+                                                                                                                                                                                                                                                                                                  .newsletter-form label {
+                                                                                                                                                                                                                                                                                                    width: 100%;
+                                                                                                                                                                                                                                                                                                      font-weight: 600;
+                                                                                                                                                                                                                                                                                                        color: #231f20;
+                                                                                                                                                                                                                                                                                                        }
 
-.newsletter-form label {
-  width: 100%;
-  font-weight: 600;
-  color: #231f20;
-}
+                                                                                                                                                                                                                                                                                                        .newsletter-form input {
+                                                                                                                                                                                                                                                                                                          flex: 1 1 220px;
+                                                                                                                                                                                                                                                                                                            min-width: 220px;
+                                                                                                                                                                                                                                                                                                              border: 1px solid #c7d1da;
+                                                                                                                                                                                                                                                                                                                border-radius: 10px;
+                                                                                                                                                                                                                                                                                                                  padding: 0.95rem 1rem;
+                                                                                                                                                                                                                                                                                                                    font-size: 1rem;
+                                                                                                                                                                                                                                                                                                                    }
 
-.newsletter-form input {
-  flex: 1 1 220px;
-  min-width: 220px;
-  border: 1px solid #c7d1da;
-  border-radius: 10px;
-  padding: 0.95rem 1rem;
-  font-size: 1rem;
-}
+                                                                                                                                                                                                                                                                                                                    .newsletter-form button {
+                                                                                                                                                                                                                                                                                                                      border: none;
+                                                                                                                                                                                                                                                                                                                        border-radius: 10px;
+                                                                                                                                                                                                                                                                                                                          background: #0068b5;
+                                                                                                                                                                                                                                                                                                                            color: #ffffff;
+                                                                                                                                                                                                                                                                                                                              font-weight: 700;
+                                                                                                                                                                                                                                                                                                                                padding: 0.95rem 1.4rem;
+                                                                                                                                                                                                                                                                                                                                  cursor: pointer;
+                                                                                                                                                                                                                                                                                                                                    transition: background-color 0.2s ease;
+                                                                                                                                                                                                                                                                                                                                    }
 
-.newsletter-form button {
-  border: none;
-  border-radius: 10px;
-  background: #0068b5;
-  color: #ffffff;
-  font-weight: 700;
-  padding: 0.95rem 1.4rem;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-}
+                                                                                                                                                                                                                                                                                                                                    .newsletter-form button:hover {
+                                                                                                                                                                                                                                                                                                                                      background: #00509b;
+                                                                                                                                                                                                                                                                                                                                      }
 
-.newsletter-form button:hover {
-  background: #00509b;
-}
-
-body[dir="rtl"] .newsletter-form {
-  direction: rtl;
-}
+                                                                                                                                                                                                                                                                                                                                      body[dir="rtl"] .newsletter-form {
+                                                                                                                                                                                                                                                                                                                                        direction: rtl;
+                                                                                                                                                                                                                                                                                                                                        }
+                                                                                                                                                                                                                                                                                                                                        
