@@ -27,7 +27,23 @@
         and our planet.
       </p>
     </div>
+
+    <div class="header-controls">
+      <button id="read-aloud" type="button" aria-label="Read the page aloud">
+        Read Aloud
+      </button>
+      <button id="lang-toggle" type="button" aria-label="Switch language to Arabic">
+        Arabic
+      </button>
+      <button id="rtl-toggle" type="button" aria-pressed="false" aria-label="Switch layout direction to right-to-left">
+        Switch to RTL layout
+      </button>
+    </div>
   </header>
+
+  <div id="voice-announcement" class="sr-only" aria-live="polite">
+    Voice narration will begin automatically after the page loads.
+  </div>
 
   <section class="timeline-container">
 
@@ -122,8 +138,178 @@
     </div>
   </section>
 
-  <p style="text-align: center; color: #53565a; font-family: 'Inter', sans-serif; font-size: 0.9rem; margin-top: 2rem;">
+  <p id="scroll-helper" style="text-align: center; color: #53565a; font-family: 'Inter', sans-serif; font-size: 0.9rem; margin-top: 2rem;">
     Scroll to view timeline | Hover over cards to learn more!
   </p>
+
+  <section class="newsletter-section">
+    <div class="newsletter-card">
+      <h2>Stay informed on sustainability</h2>
+      <p>Subscribe to Intel's sustainability newsletter for the latest updates on clean energy, climate progress, and green innovation.</p>
+      <form class="newsletter-form" action="#" method="post">
+        <label for="newsletter-email">Email address</label>
+        <input id="newsletter-email" type="email" name="email" placeholder="you@example.com" required />
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    const currentLanguage = { value: 'en' };
+    const rtlToggle = document.getElementById('rtl-toggle');
+    const readAloudButton = document.getElementById('read-aloud');
+    const langToggle = document.getElementById('lang-toggle');
+    const voiceAnnouncement = document.getElementById('voice-announcement');
+    const scrollHelper = document.getElementById('scroll-helper');
+
+    const translations = {
+      en: {
+        langButton: 'Arabic',
+        langButtonLabel: 'Switch language to Arabic',
+        readAloud: 'Read Aloud',
+        rtlLabel: 'Switch layout direction to right-to-left',
+        rtlText: 'Switch to RTL layout',
+        ltrLabel: 'Switch layout direction to left-to-right',
+        ltrText: 'Switch to LTR layout',
+        voiceAnnounce: 'Voice narration will begin automatically after the page loads.',
+        scrollHint: 'Scroll to view timeline | Hover over cards to learn more!',
+        newsletterHeading: 'Stay informed on sustainability',
+        newsletterCopy: "Subscribe to Intel's sustainability newsletter for the latest updates on clean energy, climate progress, and green innovation.",
+        newsletterLabel: 'Email address',
+        newsletterPlaceholder: 'you@example.com',
+        newsletterButton: 'Subscribe',
+        voiceIntroduction: 'Sustainability Through the Ages. Explore Intel\'s journey through time, discovering how our commitment to innovation has shaped a more sustainable future for technology and our planet.',
+        firstCardIntro: 'First timeline milestone, 1968: Intel Founded. Robert Noyce and Gordon Moore rename the newly formed company NM Electronics to Intel Corporation, laying the foundation for decades of technological innovation.',
+      },
+      ar: {
+        langButton: 'English',
+        langButtonLabel: 'التبديل إلى اللغة الإنجليزية',
+        readAloud: 'تشغيل الصوت',
+        rtlLabel: 'التبديل إلى تخطيط من اليسار إلى اليمين',
+        rtlText: 'التبديل إلى تخطيط RTL',
+        ltrLabel: 'التبديل إلى تخطيط من اليمين إلى اليسار',
+        ltrText: 'التبديل إلى تخطيط LTR',
+        voiceAnnounce: 'سيبدأ سرد الصوت تلقائيًا بعد تحميل الصفحة.',
+        scrollHint: 'مرر العرض لرؤية الجدول الزمني | مرر المؤشر فوق البطاقات لمعرفة المزيد!',
+        newsletterHeading: 'ابقَ مطلعًا على الاستدامة',
+        newsletterCopy: 'اشترك في النشرة الإخبارية للاستدامة من إنتل للحصول على أحدث التحديثات حول الطاقة النظيفة والتقدم المناخي والابتكار الأخضر.',
+        newsletterLabel: 'البريد الإلكتروني',
+        newsletterPlaceholder: 'example@you.com',
+        newsletterButton: 'اشترك',
+        voiceIntroduction: 'الاستدامة عبر العصور. استكشف رحلة إنتل عبر الزمن، واكتشف كيف ساهم التزامنا بالابتكار في تشكيل مستقبل أكثر استدامة للتكنولوجيا وكوكبنا.',
+        firstCardIntro: 'أول حدث في الجدول الزمني، 1968: تأسست إنتل. قام روبرت نويس وجوردون مور بإعادة تسمية الشركة الناشئة NM Electronics إلى شركة إنتل كوربوريشن، مما وضع الأساس لعقود من الابتكار التكنولوجي.',
+      },
+    };
+
+    function updateLanguage(lang) {
+      const copy = translations[lang];
+      document.documentElement.lang = lang;
+      document.body.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      voiceAnnouncement.textContent = copy.voiceAnnounce;
+      scrollHelper.textContent = copy.scrollHint;
+      readAloudButton.textContent = copy.readAloud;
+      readAloudButton.setAttribute('aria-label', copy.readAloud);
+      langToggle.textContent = copy.langButton;
+      langToggle.setAttribute('aria-label', copy.langButtonLabel);
+      if (document.body.dir === 'rtl') {
+        rtlToggle.setAttribute('aria-label', copy.ltrLabel);
+        rtlToggle.textContent = copy.ltrText;
+      } else {
+        rtlToggle.setAttribute('aria-label', copy.rtlLabel);
+        rtlToggle.textContent = copy.rtlText;
+      }
+
+      document.querySelector('header h1').textContent = lang === 'ar' ? 'الاستدامة عبر العصور' : 'Sustainability Through the Ages';
+      document.querySelector('header p').textContent = lang === 'ar'
+        ? 'استكشف رحلة إنتل عبر الزمن، واكتشف كيف ساهم التزامنا بالابتكار في تشكيل مستقبل أكثر استدامة للتكنولوجيا وكوكبنا.'
+        : 'Explore Intel\'s journey through time, discovering how our commitment to innovation has shaped a more sustainable future for technology and our planet.';
+
+      const cardData = [
+        { year: '1968', titleEn: 'Intel Founded', titleAr: 'تأسست إنتل', copyEn: 'Robert Noyce and Gordon Moore rename the newly formed company NM Electronics to Intel Corporation, laying the foundation for decades of technological innovation.', copyAr: 'قام روبرت نويس وجوردون مور بإعادة تسمية الشركة الناشئة NM Electronics إلى شركة إنتل كوربوريشن، مما وضع الأساس لعقود من الابتكار التكنولوجي.' },
+        { year: '1971', titleEn: 'First Microprocessor', titleAr: 'المعالِج الدقيق الأول', copyEn: 'Intel debuts the 4004, the world\'s first commercial microprocessor, igniting the microprocessor revolution and propelling the future of computing devices.', copyAr: 'أطلقت إنتل 4004، أول معالج دقيق تجاري في العالم، مما أشعل ثورة المعالجات الدقيقة ودفع مستقبل أجهزة الحوسبة.' },
+        { year: '1978', titleEn: '8086 Processor', titleAr: 'معالج 8086', copyEn: 'Launch of the 8086 processor, establishing the x86 architecture that drives countless PCs and servers in the modern era.', copyAr: 'إطلاق معالج 8086، مما رسخ بنية x86 التي تشغل عددًا لا يحصى من أجهزة الكمبيوتر والخوادم في العصر الحديث.' },
+        { year: '1985', titleEn: '386 Processor', titleAr: 'معالج 386', copyEn: 'Intel introduces the 386 processor with 32-bit architecture, ushering in a new era of performance and multitasking for personal computers.', copyAr: 'قدمت إنتل معالج 386 بهيكلية 32 بت، فاتحةً عهدًا جديدًا للأداء وتعدد المهام لأجهزة الكمبيوتر الشخصية.' },
+        { year: '2006', titleEn: 'Peak GHG Emissions', titleAr: 'ذروة انبعاثات الغازات الدفيئة', copyEn: 'This year marks Intel\'s highest annual greenhouse gas emissions for operations. Over subsequent years, Intel invests heavily in chemical abatement, renewable energy, and energy-efficient manufacturing to reverse this trend.', copyAr: 'هذا العام يمثل أعلى انبعاثات غازات دفيئة سنوية لعمليات إنتل. على مدار السنوات اللاحقة، استثمرت إنتل بشكل كبير في تقليل المواد الكيميائية والطاقة المتجددة والتصنيع الفعال للطاقة لعكس هذا الاتجاه.' },
+        { year: '2020', titleEn: 'RISE Strategy', titleAr: 'استراتيجية RISE', copyEn: 'Intel launches its RISE (Responsible, Inclusive, Sustainable, Enabling) strategy and 2030 goals, aiming to drive industry-wide progress on climate action, water stewardship, and waste reduction.', copyAr: 'أطلقت إنتل استراتيجيتها RISE (المسؤولة والشاملة والمستدامة والممكّنة) وأهداف 2030، بهدف دفع التقدم على مستوى الصناعة في العمل المناخي وإدارة المياه وتقليل النفايات.' },
+        { year: '2022', titleEn: 'Net-Zero By 2040', titleAr: 'صافي انبعاثات صفرية بحلول 2040', copyEn: 'Intel announces its commitment to achieve net-zero greenhouse gas emissions (Scope 1 and 2) across its global operations by 2040, building on years of environmental initiatives.', copyAr: 'أعلنت إنتل التزامها بتحقيق صافي انبعاثات صفرية (النطاق 1 و 2) عبر عملياتها العالمية بحلول عام 2040، بناءً على سنوات من المبادرات البيئية.' },
+        { year: '2023', titleEn: 'Renewable Electricity', titleAr: 'الكهرباء المتجددة', copyEn: 'The company achieves 99% renewable electricity usage worldwide, helping to drastically lower carbon emissions and driving progress toward Intel\'s long-term sustainability goals.', copyAr: 'حققت الشركة استخدام 99٪ من الكهرباء المتجددة عالميًا، مما ساعد على خفض الانبعاثات الكربونية بشكل كبير ودفع التقدم نحو أهداف الاستدامة طويلة المدى لإنتل.' },
+        { year: '2024', titleEn: 'Sustainability Summit', titleAr: 'قمة الاستدامة', copyEn: 'Intel hosts its first Sustainability Summit, uniting suppliers, government officials, and industry leaders to collaborate on next-generation sustainable semiconductor manufacturing.', copyAr: 'استضافت إنتل قمة الاستدامة الأولى لها، موحدة الموردين والمسؤولين الحكوميين وقادة الصناعة للتعاون بشأن التصنيع المستدام للأشباه الموصلات من الجيل التالي.' },
+      ];
+
+      document.querySelectorAll('.timeline-card').forEach((card, index) => {
+        const data = cardData[index];
+        card.querySelector('h2').textContent = data.year;
+        card.querySelector('h3').textContent = lang === 'ar' ? data.titleAr : data.titleEn;
+        card.querySelector('p').textContent = lang === 'ar' ? data.copyAr : data.copyEn;
+      });
+
+      document.querySelector('.newsletter-card h2').textContent = copy.newsletterHeading;
+      document.querySelector('.newsletter-card p').textContent = copy.newsletterCopy;
+      document.querySelector('.newsletter-form label').textContent = copy.newsletterLabel;
+      document.querySelector('.newsletter-form input').placeholder = copy.newsletterPlaceholder;
+      document.querySelector('.newsletter-form button').textContent = copy.newsletterButton;
+      currentLanguage.value = lang;
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
+        return null;
+      }
+
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = currentLanguage.value === 'ar' ? 'ar-SA' : 'en-US';
+      utterance.rate = 1;
+      utterance.pitch = 1;
+      window.speechSynthesis.speak(utterance);
+      return utterance;
+    }
+
+    function getNarrationText() {
+      const copy = translations[currentLanguage.value];
+      return `${copy.voiceIntroduction} ${copy.firstCardIntro}`;
+    }
+
+    function narratePage() {
+      const narration = getNarrationText();
+      voiceAnnouncement.textContent = translations[currentLanguage.value].voiceAnnounce;
+      speakText(narration);
+    }
+
+    rtlToggle.addEventListener('click', () => {
+      const rtl = document.body.getAttribute('dir') === 'rtl';
+      if (rtl) {
+        document.body.removeAttribute('dir');
+        rtlToggle.setAttribute('aria-pressed', 'false');
+        rtlToggle.setAttribute('aria-label', translations[currentLanguage.value].rtlLabel);
+        rtlToggle.textContent = translations[currentLanguage.value].rtlText;
+      } else {
+        document.body.setAttribute('dir', 'rtl');
+        rtlToggle.setAttribute('aria-pressed', 'true');
+        rtlToggle.setAttribute('aria-label', translations[currentLanguage.value].ltrLabel);
+        rtlToggle.textContent = translations[currentLanguage.value].ltrText;
+      }
+    });
+
+    readAloudButton.addEventListener('click', () => {
+      if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
+        alert('Voice narration is not supported in this browser.');
+        return;
+      }
+      narratePage();
+    });
+
+    langToggle.addEventListener('click', () => {
+      const nextLang = currentLanguage.value === 'en' ? 'ar' : 'en';
+      updateLanguage(nextLang);
+    });
+
+    window.addEventListener('load', () => {
+      updateLanguage('en');
+      if ('speechSynthesis' in window && 'SpeechSynthesisUtterance' in window) {
+        setTimeout(narratePage, 700);
+      }
+    });
+  </script>
 </body>
 </html>
